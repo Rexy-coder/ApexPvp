@@ -52,5 +52,13 @@ uploads icons (needs an Open Cloud API key; never share it). Universe ID 1077052
   `EventMult_<id>` GameState attribute), winter thumbnail `docs/art/thumbnail_winter_1920x1080.png`.
   Winter + Pet Paradise + these events ship together as "the Winter Update".
 
+- Update 7: economy made ~7x harder (`Config.Economy`), upgrade tree UI overhaul (categories,
+  price labels, lines, side list with one-click buy, filters, Next / Buy-all buttons in
+  `UpgradeTree.luau`), invisible walls around the lobby (`Workspace.Barriers`, built in
+  `build.luau`), owner's real music/UI sound IDs merged into `Sounds.luau`.
+- Tooling note: this container loses its tools between sessions. Lune can be built with
+  `cargo install lune --version 0.8.9 --locked`; luau-analyze from a clone of luau-lang/luau
+  (`cmake` + `make Luau.Analyze.CLI`) with `luau-lsp/scripts/globalTypes.None.d.luau` as definitions.
+
 ## Ideas not built yet
 Nothing planned. Ask the owner what they want next.

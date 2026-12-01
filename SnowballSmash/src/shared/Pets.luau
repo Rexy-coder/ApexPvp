@@ -4,6 +4,9 @@
 
 local Pets = {}
 
+-- Egg prices (coins) are multiplied by this. Keep it equal to Config.Economy.ShopPriceMult.
+local PRICE_MULT = 3
+
 Pets.MaxInventory = 75
 Pets.BaseEquipSlots = 3
 Pets.ExtraSlotsPass = 2 -- with the "+2 Pet Slots" game pass
@@ -23,7 +26,7 @@ Pets.Eggs = {
 		Id = "Frosty",
 		Name = "Frosty Egg",
 		Currency = "Coins",
-		Price = 2500,
+		Price = 2500 * PRICE_MULT,
 		Color = Color3.fromRGB(170, 225, 255),
 		Pets = {
 			{ Id = "Penguin", Name = "Penguin", Icon = "🐧", Rarity = "Common", Chance = 45, Coins = 10 },
@@ -37,7 +40,7 @@ Pets.Eggs = {
 		Id = "Glacier",
 		Name = "Glacier Egg",
 		Currency = "Coins",
-		Price = 40000,
+		Price = 40000 * PRICE_MULT,
 		Color = Color3.fromRGB(90, 170, 255),
 		Pets = {
 			{ Id = "IceWolf", Name = "Ice Wolf", Icon = "🐺", Rarity = "Common", Chance = 45, Coins = 35 },
@@ -52,7 +55,7 @@ Pets.Eggs = {
 		Id = "Aurora",
 		Name = "Aurora Egg",
 		Currency = "Coins",
-		Price = 500000,
+		Price = 500000 * PRICE_MULT,
 		Color = Color3.fromRGB(190, 120, 255),
 		Pets = {
 			{ Id = "AuroraBird", Name = "Aurora Bird", Icon = "🐦", Rarity = "Common", Chance = 45, Coins = 120 },
@@ -67,7 +70,7 @@ Pets.Eggs = {
 		Id = "Blizzard",
 		Name = "Blizzard Egg",
 		Currency = "Coins",
-		Price = 5000000,
+		Price = 5000000 * PRICE_MULT,
 		Color = Color3.fromRGB(110, 90, 235),
 		Pets = {
 			{ Id = "SnowSprite", Name = "Snow Sprite", Icon = "✨", Rarity = "Common", Chance = 45, Coins = 300 },

@@ -1,6 +1,9 @@
 --!nonstrict
 -- Snowball Smash: hexagon upgrade tree. Drag to pan, scroll / pinch to zoom,
 -- click a hex to see its card and buy it.
+-- Easier to use: hexes are coloured by category and show their price, lines show what
+-- unlocks what, the side list shows every branch with a one-click "buy next", filter tabs
+-- hide the other categories, and the top buttons jump to / buy what you can afford.
 
 local RunService = game:GetService("RunService")
 local UserInputService = game:GetService("UserInputService")
@@ -16,7 +19,7 @@ local new = UIKit.new
 
 local UpgradeTree = {}
 UpgradeTree.IsOpen = false
-UpgradeTree.OnBuy = function(_nodeId: string) end
+UpgradeTree.OnBuy = function(_nodeId: string): boolean return false end -- returns true when bought
 UpgradeTree.OnClosed = function() end
 -- defined further down
 UpgradeTree.select = function(_id: string?) end
@@ -89,6 +92,8 @@ type NodeView = {
 	Main: { Frame },
 	Inner: { Frame },
 	Icon: TextLabel,
+	Cost: TextLabel?,
+	CatColor: Color3,
 	State: string,
 }
 
@@ -131,7 +136,32 @@ local views: { [string]: NodeView } = {}
 local selected: string? = nil
 local data: any = nil
 
-local function makeNode(id: string, q: number, r: number, icon: string, title: string, tier: number?): NodeView
+local LINE_DARK = Color3.fromRGB(58, 46, 86)
+local lines: { [string]: Frame } = {}
+
+-- a connector line between two hex centres (drawn under the hexes)
+local function makeLine(id: string, fromPos: Vector2, toPos: Vector2)
+	local delta = toPos - fromPos
+	local line = new("Frame", {
+		Name = "Line_" .. id,
+		AnchorPoint = Vector2.new(0.5, 0.5),
+		Position = UDim2.fromOffset((fromPos.X + toPos.X) / 2, (fromPos.Y + toPos.Y) / 2),
+		Size = UDim2.fromOffset(delta.Magnitude, 12),
+		Rotation = math.deg(math.atan2(delta.Y, delta.X)),
+		BackgroundColor3 = LINE_DARK,
+		BorderSizePixel = 0,
+		Parent = canvas,
+	})
+	UIKit.corner(line, 6)
+	lines[id] = line
+end
+
+for _, node in Config.NodeList do
+	local from = if node.Requires == "Start" then Vector2.zero else axialToPixel(Config.Nodes[node.Requires].Q, Config.Nodes[node.Requires].R)
+	makeLine(node.Id, from, axialToPixel(node.Q, node.R))
+end
+
+local function makeNode(id: string, q: number, r: number, icon: string, title: string, tier: number?, catColor: Color3?, cost: number?): NodeView
 	local pos = axialToPixel(q, r)
 	local holder = new("Frame", {
 		Name = id,
@@ -164,13 +194,15 @@ local function makeNode(id: string, q: number, r: number, icon: string, title: s
 		Stroke = 1.5,
 		Parent = holder,
 	})
-	if tier then
-		UIKit.label({
-			Text = tostring(tier),
+	local _ = tier -- the title already ends with the roman numeral
+	local costLabel: TextLabel? = nil
+	if cost then
+		costLabel = UIKit.label({
+			Text = Config.Short(cost),
 			AnchorPoint = Vector2.new(0.5, 0.5),
-			Position = UDim2.new(0.5, R * 0.5, 0.5, R * 0.48),
-			Size = UDim2.fromOffset(22, 22),
-			Stroke = 2.5,
+			Position = UDim2.new(0.5, 0, 0.5, R * 0.64),
+			Size = UDim2.fromOffset(R * 1.2, 16),
+			Stroke = 2,
 			Parent = holder,
 		})
 	end
@@ -192,6 +224,8 @@ local function makeNode(id: string, q: number, r: number, icon: string, title: s
 		Main = main,
 		Inner = inner,
 		Icon = iconLabel,
+		Cost = costLabel,
+		CatColor = catColor or Color3.new(1, 1, 1),
 		State = "Locked",
 	}
 
@@ -219,7 +253,7 @@ paint(startView.Inner, COLORS.StartInner)
 paint(startView.Glow, COLORS.Glow, 1)
 
 for _, node in Config.NodeList do
-	makeNode(node.Id, node.Q, node.R, node.Branch.Icon, node.Title, node.Tier)
+	makeNode(node.Id, node.Q, node.R, node.Branch.Icon, node.Title, node.Tier, Config.CategoryById[node.Branch.Category].Color, node.Cost)
 end
 
 ----------------------------------------------------------------------
@@ -228,9 +262,9 @@ end
 local coinBox = new("Frame", {
 	BackgroundColor3 = C.Slate,
 	BackgroundTransparency = 0.25,
-	Size = UDim2.fromOffset(190, 60),
-	AnchorPoint = Vector2.new(0, 0.5),
-	Position = UDim2.new(0, 20, 0.5, 0),
+	Size = UDim2.fromOffset(272, 60),
+	AnchorPoint = Vector2.new(0, 0),
+	Position = UDim2.fromOffset(20, 20),
 	ZIndex = 4,
 	Parent = overlay,
 })
@@ -248,7 +282,7 @@ local coinBoxLabel = UIKit.label({
 })
 
 UIKit.label({
-	Text = if UserInputService.TouchEnabled then "DRAG TO MOVE  ·  PINCH TO ZOOM" else "DRAG TO MOVE  ·  SCROLL TO ZOOM",
+	Text = if UserInputService.TouchEnabled then "DRAG TO MOVE  ·  PINCH TO ZOOM  ·  TAP A HEX" else "DRAG TO MOVE  ·  SCROLL TO ZOOM  ·  CLICK A HEX",
 	TextXAlignment = Enum.TextXAlignment.Left,
 	Size = UDim2.fromOffset(330, 16),
 	Position = UDim2.new(0, 20, 1, -28),
@@ -295,6 +329,223 @@ local recenter = UIKit.button({
 recenter.Label.Size = UDim2.new(1, -14, 0.7, 0)
 
 ----------------------------------------------------------------------
+-- Side list: every branch with its progress and a one-click "buy next",
+-- category filter tabs, and the Next / Buy-all buttons on top
+----------------------------------------------------------------------
+local filter = "All"
+local refreshSidebar: () -> () = function() end
+local applyFilter: () -> () = function() end
+
+local sidebar = new("Frame", {
+	Name = "Sidebar",
+	BackgroundColor3 = C.Slate,
+	BackgroundTransparency = 0.12,
+	Size = UDim2.new(0, 272, 1, -224),
+	Position = UDim2.fromOffset(20, 96),
+	ZIndex = 4,
+	Active = true, -- clicks on the list don't drag the tree behind it
+	Parent = overlay,
+})
+UIKit.corner(sidebar, 14)
+UIKit.stroke(sidebar, 3)
+
+local tabBar = new("Frame", { BackgroundTransparency = 1, Size = UDim2.new(1, -16, 0, 40), Position = UDim2.fromOffset(8, 8), Parent = sidebar })
+new("UIListLayout", { FillDirection = Enum.FillDirection.Horizontal, Padding = UDim.new(0, 4), SortOrder = Enum.SortOrder.LayoutOrder, Parent = tabBar })
+local tabButtons: { [string]: UIKit.Button } = {}
+
+local function setFilter(id: string)
+	filter = id
+	for tid, b in tabButtons do
+		if tid == id then
+			b.SetColors(C.Yellow, C.YellowDark)
+		else
+			b.SetColors(C.WoodLight, C.WoodDark)
+		end
+	end
+	applyFilter()
+end
+
+do
+	local tabs = { { Id = "All", Text = "All" } }
+	for _, cat in Config.Categories do
+		table.insert(tabs, { Id = cat.Id, Text = cat.Icon })
+	end
+	for i, t in tabs do
+		local b = UIKit.button({
+			Size = UDim2.fromOffset(46, 40),
+			Text = t.Text,
+			Corner = 10,
+			Parent = tabBar,
+			OnClick = function()
+				UIKit.PlaySound("Click", 1.2)
+				setFilter(t.Id)
+			end,
+		})
+		b.Holder.LayoutOrder = i
+		b.Label.TextXAlignment = Enum.TextXAlignment.Center
+		tabButtons[t.Id] = b
+	end
+end
+
+local rowList = new("ScrollingFrame", {
+	BackgroundTransparency = 1,
+	BorderSizePixel = 0,
+	Size = UDim2.new(1, -12, 1, -62),
+	Position = UDim2.fromOffset(6, 56),
+	CanvasSize = UDim2.new(),
+	AutomaticCanvasSize = Enum.AutomaticSize.Y,
+	ScrollBarThickness = 6,
+	ScrollBarImageColor3 = C.Yellow,
+	ScrollingDirection = Enum.ScrollingDirection.Y,
+	Parent = sidebar,
+})
+new("UIListLayout", { Padding = UDim.new(0, 6), SortOrder = Enum.SortOrder.LayoutOrder, Parent = rowList })
+new("UIPadding", { PaddingRight = UDim.new(0, 6), PaddingBottom = UDim.new(0, 6), Parent = rowList })
+
+type Row = { Frame: Frame, Stroke: UIStroke, Name: TextLabel, Info: TextLabel, Buy: UIKit.Button, Branch: any, NextId: string? }
+local rows: { [string]: Row } = {}
+
+-- move the camera to a hex and open its card
+local function focusNode(id: string)
+	local node = Config.Nodes[id]
+	if not node then
+		return
+	end
+	local p = axialToPixel(node.Q, node.R)
+	zoomTarget = 1
+	panTarget = -p
+	UpgradeTree.select(id)
+end
+
+do
+	local ordered = table.clone(Config.Branches)
+	local index = {}
+	for i, b in Config.Branches do
+		index[b.Id] = i
+	end
+	table.sort(ordered, function(a, b)
+		local ca, cb = Config.CategoryById[a.Category].Order, Config.CategoryById[b.Category].Order
+		if ca ~= cb then
+			return ca < cb
+		end
+		return index[a.Id] < index[b.Id]
+	end)
+	for order, branch in ordered do
+		local cat = Config.CategoryById[branch.Category]
+		local frame = new("Frame", { BackgroundColor3 = C.WoodDark, Size = UDim2.new(1, 0, 0, 60), LayoutOrder = order, Parent = rowList })
+		UIKit.corner(frame, 10)
+		local stroke = UIKit.stroke(frame, 2.5, cat.Color)
+		-- coloured icon tile
+		local tile = new("Frame", { BackgroundColor3 = cat.Color, Size = UDim2.fromOffset(40, 40), Position = UDim2.fromOffset(8, 10), Parent = frame })
+		UIKit.corner(tile, 10)
+		UIKit.label({ Text = branch.Icon, Size = UDim2.fromScale(0.8, 0.8), Position = UDim2.fromScale(0.1, 0.1), Stroke = 0, Parent = tile })
+		local nameLabel = UIKit.label({ Text = branch.Name, TextXAlignment = Enum.TextXAlignment.Left, Size = UDim2.new(1, -146, 0, 20), Position = UDim2.fromOffset(54, 7), Stroke = 2, Parent = frame })
+		local infoLabel = UIKit.label({ Text = "", RichText = true, TextXAlignment = Enum.TextXAlignment.Left, Size = UDim2.new(1, -146, 0, 18), Position = UDim2.fromOffset(54, 32), Stroke = 1.5, TextColor3 = Color3.fromRGB(255, 236, 200), Parent = frame })
+		local focusHit = new("TextButton", { BackgroundTransparency = 1, Text = "", Size = UDim2.new(1, -92, 1, 0), Parent = frame })
+		local row: Row = { Frame = frame, Stroke = stroke, Name = nameLabel, Info = infoLabel, Buy = nil :: any, Branch = branch, NextId = nil }
+		row.Buy = UIKit.button({
+			Size = UDim2.fromOffset(80, 40),
+			AnchorPoint = Vector2.new(1, 0.5),
+			Position = UDim2.new(1, -8, 0.5, 0),
+			Text = "",
+			Corner = 9,
+			Parent = frame,
+			OnClick = function()
+				if row.NextId then
+					UpgradeTree.OnBuy(row.NextId)
+				end
+			end,
+		})
+		row.Buy.Label.TextXAlignment = Enum.TextXAlignment.Center
+		focusHit.Activated:Connect(function()
+			UIKit.PlaySound("Click", 1.3)
+			-- go to the next upgrade of this branch (or its last one when maxed)
+			local target = row.NextId or (branch.Id .. #branch.Cells)
+			focusNode(target)
+		end)
+		rows[branch.Id] = row
+	end
+end
+
+-- the cheapest upgrade you can buy now (or, failing that, your cheapest next goal)
+local function nextTarget(): (any?, boolean)
+	if not data then
+		return nil, false
+	end
+	local best, bestAffordable = nil, false
+	for _, node in Config.NodeList do
+		if not data.Owned[node.Id] and Config.CanBuy(data.Owned, node.Id) then
+			local affordable = data.Coins >= node.Cost
+			if not best or (affordable and not bestAffordable) or (affordable == bestAffordable and node.Cost < best.Cost) then
+				best, bestAffordable = node, affordable
+			end
+		end
+	end
+	return best, bestAffordable
+end
+
+local nextButton = UIKit.button({
+	Size = UDim2.fromOffset(250, 52),
+	AnchorPoint = Vector2.new(0.5, 0),
+	Position = UDim2.new(0.5, -132, 0, 16),
+	Color = C.Yellow,
+	DarkColor = C.YellowDark,
+	Text = "🎯 Next upgrade",
+	ZIndex = 5,
+	Parent = overlay,
+	OnClick = function()
+		local node, affordable = nextTarget()
+		if not node then
+			Hud.toast("Everything available is bought!", C.Purple)
+			return
+		end
+		focusNode(node.Id)
+		if not affordable and data then
+			Hud.toast("Next goal: " .. node.Title .. " - need " .. Config.Short(node.Cost - data.Coins) .. " more coins", C.Blue)
+		end
+	end,
+})
+nextButton.Label.TextXAlignment = Enum.TextXAlignment.Center
+
+local buying = false
+local buyAllButton = UIKit.button({
+	Size = UDim2.fromOffset(250, 52),
+	AnchorPoint = Vector2.new(0.5, 0),
+	Position = UDim2.new(0.5, 132, 0, 16),
+	Color = C.Green,
+	DarkColor = C.GreenDark,
+	Text = "💸 Buy all affordable",
+	ZIndex = 5,
+	Parent = overlay,
+	OnClick = function()
+		if buying or not data then
+			return
+		end
+		buying = true
+		task.spawn(function()
+			local bought = 0
+			for _ = 1, 80 do
+				local node, affordable = nextTarget()
+				if not node or not affordable then
+					break
+				end
+				if not UpgradeTree.OnBuy(node.Id) then
+					break
+				end
+				bought += 1
+				local waited = 0
+				while data and not data.Owned[node.Id] and waited < 1.5 do
+					waited += task.wait(0.05)
+				end
+			end
+			buying = false
+			Hud.toast(if bought > 0 then "Bought " .. bought .. " upgrade" .. (if bought > 1 then "s" else "") .. "!" else "Nothing affordable yet", if bought > 0 then C.Green else C.Red)
+		end)
+	end,
+})
+buyAllButton.Label.TextXAlignment = Enum.TextXAlignment.Center
+
+----------------------------------------------------------------------
 -- Tooltip card
 ----------------------------------------------------------------------
 local tip = new("Frame", {
@@ -317,7 +568,7 @@ local tipHeader = new("Frame", {
 })
 UIKit.corner(tipHeader, 10)
 UIKit.stroke(tipHeader, 3)
-UIKit.gradient(tipHeader, { Color3.fromRGB(190, 140, 255), C.Purple }, 90)
+local tipHeaderGradient = UIKit.gradient(tipHeader, { Color3.fromRGB(190, 140, 255), C.Purple }, 90)
 local tipTitle = UIKit.label({ Text = "", Size = UDim2.new(1, -20, 0, 22), Position = UDim2.fromOffset(10, 6), Stroke = 2.5, Parent = tipHeader })
 
 local tipIconBox = new("Frame", {
@@ -405,7 +656,11 @@ local function refreshTooltip()
 	local before = Config.StatText(branch, node.Tier - 1)
 	local after = Config.StatText(branch, node.Tier)
 	tipStat.Text = string.format('%s: %s → <font color="#7CFF5A">%s</font>', branch.Stat, before, after)
-	tipIconBox.BackgroundColor3 = if state == "Owned" then COLORS.Owned elseif state == "Locked" then COLORS.Locked else COLORS.Available
+	local cat = Config.CategoryById[branch.Category]
+	tipIconBox.BackgroundColor3 = if state == "Locked" then COLORS.Locked else cat.Color
+	tipHeader.BackgroundColor3 = cat.Color
+	tipHeaderGradient.Color = ColorSequence.new(cat.Color:Lerp(Color3.new(1, 1, 1), 0.35), cat.Color)
+	tipTitle.Text = cat.Icon .. " " .. node.Title
 
 	buyButton.SetText(Config.Commas(node.Cost))
 	if state == "Owned" then
@@ -464,6 +719,24 @@ end
 ----------------------------------------------------------------------
 -- Refresh node colours from player data
 ----------------------------------------------------------------------
+local DARK_CENTER = Color3.fromRGB(26, 20, 44)
+
+local function paintNode(view: NodeView, state: string)
+	if state == "Owned" then
+		paint(view.Main, view.CatColor)
+		paint(view.Inner, view.CatColor:Lerp(Color3.new(0, 0, 0), 0.28))
+		view.Icon.TextTransparency = 0
+	elseif state == "Available" or state == "Affordable" then
+		paint(view.Main, view.CatColor)
+		paint(view.Inner, view.CatColor:Lerp(DARK_CENTER, 0.78)) -- bright ring, dark centre = "you can buy this next"
+		view.Icon.TextTransparency = 0
+	else
+		paint(view.Main, COLORS.Locked)
+		paint(view.Inner, COLORS.LockedInner)
+		view.Icon.TextTransparency = 0.5
+	end
+end
+
 function UpgradeTree.refresh(newData: any)
 	data = newData
 	if not data then
@@ -474,23 +747,83 @@ function UpgradeTree.refresh(newData: any)
 		if id ~= "Start" then
 			local state = nodeState(id)
 			view.State = state
-			if state == "Owned" then
-				paint(view.Main, COLORS.Owned)
-				paint(view.Inner, COLORS.OwnedInner)
-				view.Icon.TextTransparency = 0
-			elseif state == "Available" or state == "Affordable" then
-				paint(view.Main, COLORS.Available)
-				paint(view.Inner, COLORS.AvailableInner)
-				view.Icon.TextTransparency = 0
-			else
-				paint(view.Main, COLORS.Locked)
-				paint(view.Inner, COLORS.LockedInner)
-				view.Icon.TextTransparency = 0.45
+			paintNode(view, state)
+			local node = Config.Nodes[id]
+			if view.Cost then
+				view.Cost.Visible = state ~= "Owned"
+				view.Cost.Text = Config.Short(node.Cost)
+				view.Cost.TextColor3 = if state == "Affordable" then Color3.fromRGB(130, 255, 110)
+					elseif state == "Available" then Color3.fromRGB(255, 130, 120)
+					else Color3.fromRGB(170, 160, 190)
+			end
+			local line = lines[id]
+			if line then
+				line.BackgroundColor3 = if state == "Owned" then view.CatColor
+					elseif state == "Locked" then LINE_DARK
+					else view.CatColor:Lerp(LINE_DARK, 0.6)
 			end
 		end
 	end
+	refreshSidebar()
 	refreshTooltip()
 end
+
+refreshSidebar = function()
+	if not data then
+		return
+	end
+	for branchId, row in rows do
+		local branch = row.Branch
+		local total = #branch.Cells
+		local level = Config.BranchLevel(data.Owned, branchId)
+		local pips = string.rep("●", level) .. string.rep("○", total - level)
+		row.Name.Text = branch.Name .. "  " .. level .. "/" .. total
+		local nextNode = if level < total then Config.Nodes[branchId .. (level + 1)] else nil
+		row.NextId = if nextNode then nextNode.Id else nil
+		local cat = Config.CategoryById[branch.Category]
+		local current = if level > 0 then "  " .. Config.StatText(branch, level) else ""
+		if not nextNode then
+			row.Info.Text = pips .. current
+			row.Buy.SetText("MAX")
+			row.Buy.SetColors(C.Purple, C.PurpleDark)
+			row.Stroke.Color = cat.Color
+		else
+			local ok, reason = Config.CanBuy(data.Owned, nextNode.Id)
+			if not ok then
+				row.Info.Text = '<font color="#FF8A80">🔒 ' .. (string.gsub(tostring(reason), "^Requires ", "needs ")) .. "</font>"
+				row.Buy.SetText("🔒")
+				row.Buy.SetColors(C.Grey, C.GreyDark)
+				row.Stroke.Color = LINE_DARK
+			elseif data.Coins >= nextNode.Cost then
+				row.Info.Text = pips .. current
+				row.Buy.SetText(Config.Short(nextNode.Cost))
+				row.Buy.SetColors(C.Green, C.GreenDark)
+				row.Stroke.Color = cat.Color
+			else
+				row.Info.Text = pips .. current
+				row.Buy.SetText(Config.Short(nextNode.Cost))
+				row.Buy.SetColors(C.Grey, C.GreyDark)
+				row.Stroke.Color = cat.Color
+			end
+		end
+	end
+end
+
+applyFilter = function()
+	for id, view in views do
+		local node = Config.Nodes[id]
+		local show = id == "Start" or filter == "All" or node.Branch.Category == filter
+		view.Holder.Visible = show
+		local line = lines[id]
+		if line then
+			line.Visible = show
+		end
+	end
+	for _, row in rows do
+		row.Frame.Visible = filter == "All" or row.Branch.Category == filter
+	end
+end
+setFilter("All")
 
 -- Is there anything the player can buy right now? (drives the "!" badge)
 function UpgradeTree.anyAffordable(d: any): boolean

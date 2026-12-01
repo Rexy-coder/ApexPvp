@@ -134,6 +134,26 @@ one release. Thumbnail: `docs/art/thumbnail_winter_1920x1080.png`.
   duration you picked. Quick buttons: x10, x100, x999, x10K, x1M. It shows on everyone's screen
   as e.g. "x999 Coins" and works for all servers with the "all servers" switch.
 
+## Update 7: harder economy, upgrade tree overhaul, spawn walls
+
+* **Coins are much harder to get** (`Config.Economy`): smashing, rolling and loose coins pay
+  about 3x less (`CoinRate = 0.35`), upgrades cost 2.5x more (`UpgradeCostMult`), and eggs, skins
+  and rebirths cost 3x more (`ShopPriceMult`, mirrored by `PRICE_MULT` in `Pets.luau`). Daily
+  coin rewards are halved. Overall it is roughly 7x more work to buy everything. Change the three
+  numbers to make it easier or harder.
+* **Upgrade tree overhaul** (still 22 branches / 85 upgrades, so saves keep working):
+  * Hexes are **coloured by category** (🏔️ Run, 💰 Money, 🚀 Turbo, 🐾 Pets) and every hex shows
+    its **price** (green = you can afford it). A bright ring with a dark centre means "buy me next".
+  * **Lines** connect each upgrade to the one it unlocks.
+  * A **side list** shows every branch with progress (●●○○), its current bonus and a **one-click
+    Buy** button for the next level. Click a row to fly the camera to it.
+  * **Filter tabs** (All / Run / Money / Turbo / Pets) hide the other categories.
+  * **🎯 Next upgrade** jumps to what you can buy (or your cheapest next goal) and
+    **💸 Buy all affordable** buys everything you can, cheapest first.
+* **Invisible walls and a ceiling** around the whole lobby plaza (`Workspace.Barriers`), so
+  nobody can walk or jump out of the spawn area, even during the low-gravity Galaxy Event.
+* Sounds: your music and UI sound IDs are now saved in the repo's `Sounds.luau`.
+
 ## Robux shop: put your IDs in `ReplicatedStorage.Shared.Monetization`
 
 Create the passes and products on the Creator Dashboard (*your game → Monetization →

@@ -5,6 +5,21 @@
 local Config = {}
 
 ----------------------------------------------------------------------
+-- ECONOMY: how hard coins are to get and how much things cost.
+-- CoinRate: share of the old coin payout you still get (0.35 = about 3x fewer coins
+--           from smashing, rolling and pickups).
+-- UpgradeCostMult: every upgrade costs this many times more.
+-- ShopPriceMult: skins and eggs cost this many times more (Pets.luau mirrors it).
+-- Make coins easier again by raising CoinRate or lowering the two price multipliers.
+----------------------------------------------------------------------
+Config.Economy = {
+	CoinRate = 0.35,
+	UpgradeCostMult = 2.5,
+	ShopPriceMult = 3,
+	PickupValue = 2,
+}
+
+----------------------------------------------------------------------
 -- Run physics (studs, seconds)
 ----------------------------------------------------------------------
 Config.Physics = {
@@ -23,10 +38,10 @@ Config.Physics = {
 	MaxSpeed = 175,
 	StopSpeed = 2.5,
 	SmashLoss = 9, -- speed lost per toughness point (divided by smash power)
-	DistanceCoinRate = 0.5, -- coins per stud rolled
+	DistanceCoinRate = 0.5 * Config.Economy.CoinRate, -- coins per stud rolled
 	MaxCombo = 5, -- highest combo multiplier
 	SizeBonusDiv = 10, -- coins x(1 + (radius - start) / this)
-	PickupValue = 5,
+	PickupValue = Config.Economy.PickupValue,
 	MaxRunTime = 300,
 }
 
@@ -45,6 +60,7 @@ export type Branch = {
 	Growth: number,
 	From: string, -- node id the first tier hangs off
 	Cells: { { number } },
+	Category: string?, -- "Run" | "Money" | "Turbo" | "Pets" (filled in below)
 }
 
 Config.Branches = {
@@ -96,6 +112,29 @@ Config.Branches = {
 		BaseCost = 10000, Growth = 3.8, From = "Slick3", Cells = { { 4, -5 }, { 5, -5 }, { 6, -5 } } },
 } :: { Branch }
 
+-- Categories group the branches in the upgrade tree (colours, filter tabs, side list).
+Config.Categories = {
+	{ Id = "Run", Name = "Run", Icon = "🏔️", Color = Color3.fromRGB(64, 160, 255) },
+	{ Id = "Money", Name = "Money", Icon = "💰", Color = Color3.fromRGB(255, 190, 40) },
+	{ Id = "Turbo", Name = "Turbo", Icon = "🚀", Color = Color3.fromRGB(255, 100, 80) },
+	{ Id = "Pets", Name = "Pets", Icon = "🐾", Color = Color3.fromRGB(255, 120, 200) },
+}
+Config.CategoryById = {}
+for i, cat in Config.Categories do
+	cat.Order = i
+	Config.CategoryById[cat.Id] = cat
+end
+
+local CATEGORY_OF = {
+	Push = "Run", Growth = "Run", Smash = "Run", Steer = "Run", Slick = "Run", Mega = "Run", Air = "Run", BigStart = "Run",
+	Coin = "Money", Combo = "Money", Lucky = "Money", ComboMaster = "Money", GoldRush = "Money", DistancePay = "Money",
+	Boost = "Turbo", TurboTime = "Turbo", TurboPower = "Turbo",
+	PetPower = "Pets", HatchLuck = "Pets", EggDiscount = "Pets", PetStorage = "Pets", Candy = "Pets",
+}
+for _, b in Config.Branches do
+	b.Category = CATEGORY_OF[b.Id] or "Run"
+end
+
 local ROMAN = { "I", "II", "III", "IV", "V", "VI", "VII", "VIII" }
 Config.Roman = ROMAN
 
@@ -131,7 +170,7 @@ for _, branch in Config.Branches do
 			Tier = tier,
 			Q = cell[1],
 			R = cell[2],
-			Cost = niceRound(branch.BaseCost * branch.Growth ^ (tier - 1)),
+			Cost = niceRound(branch.BaseCost * branch.Growth ^ (tier - 1) * Config.Economy.UpgradeCostMult),
 			Requires = if tier == 1 then branch.From else branch.Id .. (tier - 1),
 			Title = branch.Name .. " " .. ROMAN[tier],
 		}
@@ -217,15 +256,15 @@ export type Skin = {
 Config.Skins = {
 	{ Id = "Classic", Name = "Classic Snow", Price = 0, Bonus = 0, Color = Color3.fromRGB(246, 250, 255), Clump = Color3.fromRGB(222, 236, 250),
 		Material = Enum.Material.Snow, Transparency = 0, Trail = Color3.fromRGB(255, 255, 255) },
-	{ Id = "Ice", Name = "Ice Crystal", Price = 2500, Bonus = 0.1, Color = Color3.fromRGB(150, 220, 255), Clump = Color3.fromRGB(210, 245, 255),
+	{ Id = "Ice", Name = "Ice Crystal", Price = 2500 * Config.Economy.ShopPriceMult, Bonus = 0.1, Color = Color3.fromRGB(150, 220, 255), Clump = Color3.fromRGB(210, 245, 255),
 		Material = Enum.Material.Ice, Transparency = 0.1, Trail = Color3.fromRGB(150, 230, 255) },
-	{ Id = "Candy", Name = "Candy Swirl", Price = 12000, Bonus = 0.25, Color = Color3.fromRGB(255, 120, 190), Clump = Color3.fromRGB(255, 255, 255),
+	{ Id = "Candy", Name = "Candy Swirl", Price = 12000 * Config.Economy.ShopPriceMult, Bonus = 0.25, Color = Color3.fromRGB(255, 120, 190), Clump = Color3.fromRGB(255, 255, 255),
 		Material = Enum.Material.SmoothPlastic, Transparency = 0, Trail = Color3.fromRGB(255, 150, 210) },
-	{ Id = "Magma", Name = "Magma Core", Price = 45000, Bonus = 0.5, Color = Color3.fromRGB(255, 96, 32), Clump = Color3.fromRGB(60, 30, 25),
+	{ Id = "Magma", Name = "Magma Core", Price = 45000 * Config.Economy.ShopPriceMult, Bonus = 0.5, Color = Color3.fromRGB(255, 96, 32), Clump = Color3.fromRGB(60, 30, 25),
 		Material = Enum.Material.CrackedLava, Transparency = 0, Trail = Color3.fromRGB(255, 140, 40) },
-	{ Id = "Gold", Name = "Golden Ball", Price = 150000, Bonus = 1, Color = Color3.fromRGB(255, 200, 40), Clump = Color3.fromRGB(255, 235, 140),
+	{ Id = "Gold", Name = "Golden Ball", Price = 150000 * Config.Economy.ShopPriceMult, Bonus = 1, Color = Color3.fromRGB(255, 200, 40), Clump = Color3.fromRGB(255, 235, 140),
 		Material = Enum.Material.Foil, Transparency = 0, Trail = Color3.fromRGB(255, 220, 80) },
-	{ Id = "Galaxy", Name = "Galaxy", Price = 500000, Bonus = 2, Color = Color3.fromRGB(130, 70, 255), Clump = Color3.fromRGB(60, 220, 255),
+	{ Id = "Galaxy", Name = "Galaxy", Price = 500000 * Config.Economy.ShopPriceMult, Bonus = 2, Color = Color3.fromRGB(130, 70, 255), Clump = Color3.fromRGB(60, 220, 255),
 		Material = Enum.Material.Neon, Transparency = 0, Trail = Color3.fromRGB(180, 120, 255) },
 	{ Id = "Rainbow", Name = "Rainbow Ball", Price = 0, Bonus = 0.5, Color = Color3.fromRGB(255, 80, 80), Clump = Color3.fromRGB(255, 255, 255),
 		Material = Enum.Material.Neon, Transparency = 0, Trail = Color3.fromRGB(255, 255, 255), Pass = "RainbowBall", Rainbow = true },
@@ -280,21 +319,21 @@ Config.Currencies = {
 -- Each reward: Coins, Turbos, Candy, and/or Egg = egg id for a free hatch.
 ----------------------------------------------------------------------
 Config.Daily = {
-	{ Coins = 1000 },
+	{ Coins = 500 },
 	{ Turbos = 1 },
-	{ Coins = 3000 },
+	{ Coins = 1500 },
 	{ Turbos = 2, Candy = 50 },
-	{ Coins = 8000 },
+	{ Coins = 4000 },
 	{ Turbos = 3 },
-	{ Coins = 15000, Egg = "Glacier" },
+	{ Coins = 7500, Egg = "Glacier" },
 }
 
 ----------------------------------------------------------------------
 -- Rebirth
 ----------------------------------------------------------------------
 Config.Rebirth = {
-	BaseCost = 500000,
-	CostGrowth = 3,
+	BaseCost = 500000 * Config.Economy.ShopPriceMult,
+	CostGrowth = 3.5,
 	BonusPer = 0.5, -- +50% coins per rebirth
 }
 

@@ -522,7 +522,7 @@ UpgradeTree.OnClosed = function()
 	end
 end
 
-UpgradeTree.OnBuy = function(nodeId: string)
+UpgradeTree.OnBuy = function(nodeId: string): boolean
 	local ok, message = BuyUpgrade:InvokeServer(nodeId)
 	if ok then
 		UpgradeTree.celebrate(nodeId)
@@ -530,6 +530,7 @@ UpgradeTree.OnBuy = function(nodeId: string)
 	else
 		errorToast(message or "Can't buy that yet")
 	end
+	return ok == true
 end
 
 Panels.Callbacks.SetSetting = function(key: string, value: boolean)

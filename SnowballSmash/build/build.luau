@@ -180,6 +180,25 @@ part(lobby, {
 	Material = Enum.Material.Snow,
 })
 
+-- Invisible walls around the whole lobby plaza so nobody can walk or jump off it
+-- (low-gravity events included): four tall walls and a ceiling.
+do
+	local barriers = folder(workspace, "Barriers")
+	local H = 600
+	local T = 8
+	local function wall(name: string, size, pos)
+		local w = part(barriers, { Name = name, Size = size, CFrame = CFrame.new(pos), Transparency = 1, CanCollide = true, CastShadow = false })
+		w.CanQuery = false
+		w.CanTouch = false
+	end
+	local midY = P0.Y + H / 2 - 10
+	wall("WallLeft", Vector3.new(T, H, PLAZA_D + T * 2), Vector3.new(-PLAZA_W / 2 - T / 2, midY, PLAZA_D / 2))
+	wall("WallRight", Vector3.new(T, H, PLAZA_D + T * 2), Vector3.new(PLAZA_W / 2 + T / 2, midY, PLAZA_D / 2))
+	wall("WallBack", Vector3.new(PLAZA_W + T * 2, H, T), Vector3.new(0, midY, PLAZA_D + T / 2))
+	wall("WallFront", Vector3.new(PLAZA_W + T * 2, H, T), Vector3.new(0, midY, -T / 2))
+	wall("Ceiling", Vector3.new(PLAZA_W + T * 2, T, PLAZA_D + T * 2), Vector3.new(0, P0.Y + H - 10, PLAZA_D / 2))
+end
+
 -- start pad: blue with a yellow border (where the snowball sits)
 local padModel = model(lobby, "StartPad")
 part(padModel, { Name = "Border", Size = Vector3.new(30, 1, 30), CFrame = CFrame.new(0, P0.Y + 0.2, 16), Color = YELLOW })
@@ -308,10 +327,10 @@ end
 -- Egg stands (Update 2: pets). Client shows the egg panel when you walk up.
 ----------------------------------------------------------------------
 local EGGS = {
-	{ Id = "Frosty", Name = "Frosty Egg", Price = "2,500 coins", Color = rgb(170, 225, 255), X = -75 },
-	{ Id = "Glacier", Name = "Glacier Egg", Price = "40,000 coins", Color = rgb(90, 170, 255), X = -45 },
-	{ Id = "Aurora", Name = "Aurora Egg", Price = "500,000 coins", Color = rgb(190, 120, 255), X = -15 },
-	{ Id = "Blizzard", Name = "Blizzard Egg", Price = "5,000,000 coins", Color = rgb(110, 90, 235), X = 15 },
+	{ Id = "Frosty", Name = "Frosty Egg", Price = "7,500 coins", Color = rgb(170, 225, 255), X = -75 },
+	{ Id = "Glacier", Name = "Glacier Egg", Price = "120,000 coins", Color = rgb(90, 170, 255), X = -45 },
+	{ Id = "Aurora", Name = "Aurora Egg", Price = "1,500,000 coins", Color = rgb(190, 120, 255), X = -15 },
+	{ Id = "Blizzard", Name = "Blizzard Egg", Price = "15,000,000 coins", Color = rgb(110, 90, 235), X = 15 },
 	{ Id = "Spooky", Name = "Spooky Egg", Price = "250 candy", Color = rgb(255, 130, 30), X = 45 },
 	{ Id = "Winter", Name = "Winter Egg", Price = "300 presents", Color = rgb(235, 60, 70), X = 75 },
 }

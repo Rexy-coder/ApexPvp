@@ -19170,7 +19170,7 @@
                     <YS>0</YS>
                     <YO>30</YO>
                   </UDim2>
-                  <string name="Text">2,500 coins</string>
+                  <string name="Text">7,500 coins</string>
                   <Color3 name="TextColor3">
                     <R>1</R>
                     <G>0.8627451</G>
@@ -19495,7 +19495,7 @@
                     <YS>0</YS>
                     <YO>30</YO>
                   </UDim2>
-                  <string name="Text">40,000 coins</string>
+                  <string name="Text">120,000 coins</string>
                   <Color3 name="TextColor3">
                     <R>1</R>
                     <G>0.8627451</G>
@@ -19820,7 +19820,7 @@
                     <YS>0</YS>
                     <YO>30</YO>
                   </UDim2>
-                  <string name="Text">500,000 coins</string>
+                  <string name="Text">1,500,000 coins</string>
                   <Color3 name="TextColor3">
                     <R>1</R>
                     <G>0.8627451</G>
@@ -20145,7 +20145,7 @@
                     <YS>0</YS>
                     <YO>30</YO>
                   </UDim2>
-                  <string name="Text">5,000,000 coins</string>
+                  <string name="Text">15,000,000 coins</string>
                   <Color3 name="TextColor3">
                     <R>1</R>
                     <G>0.8627451</G>
@@ -31810,8 +31810,183 @@
         </Item>
       </Item>
     </Item>
+    <Item class="Folder" referent="1262">
+      <Properties>
+        <string name="Name">Barriers</string>
+      </Properties>
+      <Item class="Part" referent="1263">
+        <Properties>
+          <string name="Name">WallLeft</string>
+          <bool name="Anchored">true</bool>
+          <token name="BottomSurface">0</token>
+          <CoordinateFrame name="CFrame">
+            <X>-94</X>
+            <Y>790</Y>
+            <Z>65</Z>
+            <R00>1</R00>
+            <R01>0</R01>
+            <R02>0</R02>
+            <R10>0</R10>
+            <R11>1</R11>
+            <R12>0</R12>
+            <R20>0</R20>
+            <R21>0</R21>
+            <R22>1</R22>
+          </CoordinateFrame>
+          <bool name="CanCollide">true</bool>
+          <bool name="CanQuery">false</bool>
+          <bool name="CanTouch">false</bool>
+          <bool name="CastShadow">false</bool>
+          <Color3uint8 name="Color3uint8">16777215</Color3uint8>
+          <token name="Material">272</token>
+          <Vector3 name="size">
+            <X>8</X>
+            <Y>600</Y>
+            <Z>146</Z>
+          </Vector3>
+          <token name="TopSurface">0</token>
+          <float name="Transparency">1</float>
+        </Properties>
+      </Item>
+      <Item class="Part" referent="1264">
+        <Properties>
+          <string name="Name">WallRight</string>
+          <bool name="Anchored">true</bool>
+          <token name="BottomSurface">0</token>
+          <CoordinateFrame name="CFrame">
+            <X>94</X>
+            <Y>790</Y>
+            <Z>65</Z>
+            <R00>1</R00>
+            <R01>0</R01>
+            <R02>0</R02>
+            <R10>0</R10>
+            <R11>1</R11>
+            <R12>0</R12>
+            <R20>0</R20>
+            <R21>0</R21>
+            <R22>1</R22>
+          </CoordinateFrame>
+          <bool name="CanCollide">true</bool>
+          <bool name="CanQuery">false</bool>
+          <bool name="CanTouch">false</bool>
+          <bool name="CastShadow">false</bool>
+          <Color3uint8 name="Color3uint8">16777215</Color3uint8>
+          <token name="Material">272</token>
+          <Vector3 name="size">
+            <X>8</X>
+            <Y>600</Y>
+            <Z>146</Z>
+          </Vector3>
+          <token name="TopSurface">0</token>
+          <float name="Transparency">1</float>
+        </Properties>
+      </Item>
+      <Item class="Part" referent="1265">
+        <Properties>
+          <string name="Name">WallBack</string>
+          <bool name="Anchored">true</bool>
+          <token name="BottomSurface">0</token>
+          <CoordinateFrame name="CFrame">
+            <X>0</X>
+            <Y>790</Y>
+            <Z>134</Z>
+            <R00>1</R00>
+            <R01>0</R01>
+            <R02>0</R02>
+            <R10>0</R10>
+            <R11>1</R11>
+            <R12>0</R12>
+            <R20>0</R20>
+            <R21>0</R21>
+            <R22>1</R22>
+          </CoordinateFrame>
+          <bool name="CanCollide">true</bool>
+          <bool name="CanQuery">false</bool>
+          <bool name="CanTouch">false</bool>
+          <bool name="CastShadow">false</bool>
+          <Color3uint8 name="Color3uint8">16777215</Color3uint8>
+          <token name="Material">272</token>
+          <Vector3 name="size">
+            <X>196</X>
+            <Y>600</Y>
+            <Z>8</Z>
+          </Vector3>
+          <token name="TopSurface">0</token>
+          <float name="Transparency">1</float>
+        </Properties>
+      </Item>
+      <Item class="Part" referent="1266">
+        <Properties>
+          <string name="Name">WallFront</string>
+          <bool name="Anchored">true</bool>
+          <token name="BottomSurface">0</token>
+          <CoordinateFrame name="CFrame">
+            <X>0</X>
+            <Y>790</Y>
+            <Z>-4</Z>
+            <R00>1</R00>
+            <R01>0</R01>
+            <R02>0</R02>
+            <R10>0</R10>
+            <R11>1</R11>
+            <R12>0</R12>
+            <R20>0</R20>
+            <R21>0</R21>
+            <R22>1</R22>
+          </CoordinateFrame>
+          <bool name="CanCollide">true</bool>
+          <bool name="CanQuery">false</bool>
+          <bool name="CanTouch">false</bool>
+          <bool name="CastShadow">false</bool>
+          <Color3uint8 name="Color3uint8">16777215</Color3uint8>
+          <token name="Material">272</token>
+          <Vector3 name="size">
+            <X>196</X>
+            <Y>600</Y>
+            <Z>8</Z>
+          </Vector3>
+          <token name="TopSurface">0</token>
+          <float name="Transparency">1</float>
+        </Properties>
+      </Item>
+      <Item class="Part" referent="1267">
+        <Properties>
+          <string name="Name">Ceiling</string>
+          <bool name="Anchored">true</bool>
+          <token name="BottomSurface">0</token>
+          <CoordinateFrame name="CFrame">
+            <X>0</X>
+            <Y>1090</Y>
+            <Z>65</Z>
+            <R00>1</R00>
+            <R01>0</R01>
+            <R02>0</R02>
+            <R10>0</R10>
+            <R11>1</R11>
+            <R12>0</R12>
+            <R20>0</R20>
+            <R21>0</R21>
+            <R22>1</R22>
+          </CoordinateFrame>
+          <bool name="CanCollide">true</bool>
+          <bool name="CanQuery">false</bool>
+          <bool name="CanTouch">false</bool>
+          <bool name="CastShadow">false</bool>
+          <Color3uint8 name="Color3uint8">16777215</Color3uint8>
+          <token name="Material">272</token>
+          <Vector3 name="size">
+            <X>196</X>
+            <Y>8</Y>
+            <Z>146</Z>
+          </Vector3>
+          <token name="TopSurface">0</token>
+          <float name="Transparency">1</float>
+        </Properties>
+      </Item>
+    </Item>
   </Item>
-  <Item class="Lighting" referent="1262">
+  <Item class="Lighting" referent="1268">
     <Properties>
       <string name="Name">Lighting</string>
       <Color3 name="Ambient">
@@ -31832,7 +32007,7 @@
       <float name="ShadowSoftness">0.25</float>
       <token name="Technology">3</token>
     </Properties>
-    <Item class="Atmosphere" referent="1263">
+    <Item class="Atmosphere" referent="1269">
       <Properties>
         <string name="Name">Atmosphere</string>
         <Color3 name="Color">
@@ -31851,13 +32026,13 @@
         <float name="Offset">0.2</float>
       </Properties>
     </Item>
-    <Item class="Sky" referent="1264">
+    <Item class="Sky" referent="1270">
       <Properties>
         <string name="Name">Sky</string>
         <float name="SunAngularSize">14</float>
       </Properties>
     </Item>
-    <Item class="ColorCorrectionEffect" referent="1265">
+    <Item class="ColorCorrectionEffect" referent="1271">
       <Properties>
         <string name="Name">ColorCorrectionEffect</string>
         <float name="Brightness">0.02</float>
@@ -31870,7 +32045,7 @@
         </Color3>
       </Properties>
     </Item>
-    <Item class="BloomEffect" referent="1266">
+    <Item class="BloomEffect" referent="1272">
       <Properties>
         <string name="Name">BloomEffect</string>
         <float name="Intensity">0.5</float>
@@ -31878,7 +32053,7 @@
         <float name="Threshold">1.4</float>
       </Properties>
     </Item>
-    <Item class="SunRaysEffect" referent="1267">
+    <Item class="SunRaysEffect" referent="1273">
       <Properties>
         <string name="Name">SunRaysEffect</string>
         <float name="Intensity">0.04</float>
@@ -31886,15 +32061,15 @@
       </Properties>
     </Item>
   </Item>
-  <Item class="ReplicatedStorage" referent="1268">
+  <Item class="ReplicatedStorage" referent="1274">
     <Properties>
       <string name="Name">ReplicatedStorage</string>
     </Properties>
-    <Item class="Folder" referent="1269">
+    <Item class="Folder" referent="1275">
       <Properties>
         <string name="Name">Shared</string>
       </Properties>
-      <Item class="ModuleScript" referent="1270">
+      <Item class="ModuleScript" referent="1276">
         <Properties>
           <string name="Name">Config</string>
           <string name="Source"><![CDATA[--!nonstrict
@@ -31902,6 +32077,21 @@
 -- Tweak the numbers here to balance the game.
 
 local Config = {}
+
+----------------------------------------------------------------------
+-- ECONOMY: how hard coins are to get and how much things cost.
+-- CoinRate: share of the old coin payout you still get (0.35 = about 3x fewer coins
+--           from smashing, rolling and pickups).
+-- UpgradeCostMult: every upgrade costs this many times more.
+-- ShopPriceMult: skins and eggs cost this many times more (Pets.luau mirrors it).
+-- Make coins easier again by raising CoinRate or lowering the two price multipliers.
+----------------------------------------------------------------------
+Config.Economy = {
+	CoinRate = 0.35,
+	UpgradeCostMult = 2.5,
+	ShopPriceMult = 3,
+	PickupValue = 2,
+}
 
 ----------------------------------------------------------------------
 -- Run physics (studs, seconds)
@@ -31922,10 +32112,10 @@ Config.Physics = {
 	MaxSpeed = 175,
 	StopSpeed = 2.5,
 	SmashLoss = 9, -- speed lost per toughness point (divided by smash power)
-	DistanceCoinRate = 0.5, -- coins per stud rolled
+	DistanceCoinRate = 0.5 * Config.Economy.CoinRate, -- coins per stud rolled
 	MaxCombo = 5, -- highest combo multiplier
 	SizeBonusDiv = 10, -- coins x(1 + (radius - start) / this)
-	PickupValue = 5,
+	PickupValue = Config.Economy.PickupValue,
 	MaxRunTime = 300,
 }
 
@@ -31944,6 +32134,7 @@ export type Branch = {
 	Growth: number,
 	From: string, -- node id the first tier hangs off
 	Cells: { { number } },
+	Category: string?, -- "Run" | "Money" | "Turbo" | "Pets" (filled in below)
 }
 
 Config.Branches = {
@@ -31995,6 +32186,29 @@ Config.Branches = {
 		BaseCost = 10000, Growth = 3.8, From = "Slick3", Cells = { { 4, -5 }, { 5, -5 }, { 6, -5 } } },
 } :: { Branch }
 
+-- Categories group the branches in the upgrade tree (colours, filter tabs, side list).
+Config.Categories = {
+	{ Id = "Run", Name = "Run", Icon = "🏔️", Color = Color3.fromRGB(64, 160, 255) },
+	{ Id = "Money", Name = "Money", Icon = "💰", Color = Color3.fromRGB(255, 190, 40) },
+	{ Id = "Turbo", Name = "Turbo", Icon = "🚀", Color = Color3.fromRGB(255, 100, 80) },
+	{ Id = "Pets", Name = "Pets", Icon = "🐾", Color = Color3.fromRGB(255, 120, 200) },
+}
+Config.CategoryById = {}
+for i, cat in Config.Categories do
+	cat.Order = i
+	Config.CategoryById[cat.Id] = cat
+end
+
+local CATEGORY_OF = {
+	Push = "Run", Growth = "Run", Smash = "Run", Steer = "Run", Slick = "Run", Mega = "Run", Air = "Run", BigStart = "Run",
+	Coin = "Money", Combo = "Money", Lucky = "Money", ComboMaster = "Money", GoldRush = "Money", DistancePay = "Money",
+	Boost = "Turbo", TurboTime = "Turbo", TurboPower = "Turbo",
+	PetPower = "Pets", HatchLuck = "Pets", EggDiscount = "Pets", PetStorage = "Pets", Candy = "Pets",
+}
+for _, b in Config.Branches do
+	b.Category = CATEGORY_OF[b.Id] or "Run"
+end
+
 local ROMAN = { "I", "II", "III", "IV", "V", "VI", "VII", "VIII" }
 Config.Roman = ROMAN
 
@@ -32030,7 +32244,7 @@ for _, branch in Config.Branches do
 			Tier = tier,
 			Q = cell[1],
 			R = cell[2],
-			Cost = niceRound(branch.BaseCost * branch.Growth ^ (tier - 1)),
+			Cost = niceRound(branch.BaseCost * branch.Growth ^ (tier - 1) * Config.Economy.UpgradeCostMult),
 			Requires = if tier == 1 then branch.From else branch.Id .. (tier - 1),
 			Title = branch.Name .. " " .. ROMAN[tier],
 		}
@@ -32116,15 +32330,15 @@ export type Skin = {
 Config.Skins = {
 	{ Id = "Classic", Name = "Classic Snow", Price = 0, Bonus = 0, Color = Color3.fromRGB(246, 250, 255), Clump = Color3.fromRGB(222, 236, 250),
 		Material = Enum.Material.Snow, Transparency = 0, Trail = Color3.fromRGB(255, 255, 255) },
-	{ Id = "Ice", Name = "Ice Crystal", Price = 2500, Bonus = 0.1, Color = Color3.fromRGB(150, 220, 255), Clump = Color3.fromRGB(210, 245, 255),
+	{ Id = "Ice", Name = "Ice Crystal", Price = 2500 * Config.Economy.ShopPriceMult, Bonus = 0.1, Color = Color3.fromRGB(150, 220, 255), Clump = Color3.fromRGB(210, 245, 255),
 		Material = Enum.Material.Ice, Transparency = 0.1, Trail = Color3.fromRGB(150, 230, 255) },
-	{ Id = "Candy", Name = "Candy Swirl", Price = 12000, Bonus = 0.25, Color = Color3.fromRGB(255, 120, 190), Clump = Color3.fromRGB(255, 255, 255),
+	{ Id = "Candy", Name = "Candy Swirl", Price = 12000 * Config.Economy.ShopPriceMult, Bonus = 0.25, Color = Color3.fromRGB(255, 120, 190), Clump = Color3.fromRGB(255, 255, 255),
 		Material = Enum.Material.SmoothPlastic, Transparency = 0, Trail = Color3.fromRGB(255, 150, 210) },
-	{ Id = "Magma", Name = "Magma Core", Price = 45000, Bonus = 0.5, Color = Color3.fromRGB(255, 96, 32), Clump = Color3.fromRGB(60, 30, 25),
+	{ Id = "Magma", Name = "Magma Core", Price = 45000 * Config.Economy.ShopPriceMult, Bonus = 0.5, Color = Color3.fromRGB(255, 96, 32), Clump = Color3.fromRGB(60, 30, 25),
 		Material = Enum.Material.CrackedLava, Transparency = 0, Trail = Color3.fromRGB(255, 140, 40) },
-	{ Id = "Gold", Name = "Golden Ball", Price = 150000, Bonus = 1, Color = Color3.fromRGB(255, 200, 40), Clump = Color3.fromRGB(255, 235, 140),
+	{ Id = "Gold", Name = "Golden Ball", Price = 150000 * Config.Economy.ShopPriceMult, Bonus = 1, Color = Color3.fromRGB(255, 200, 40), Clump = Color3.fromRGB(255, 235, 140),
 		Material = Enum.Material.Foil, Transparency = 0, Trail = Color3.fromRGB(255, 220, 80) },
-	{ Id = "Galaxy", Name = "Galaxy", Price = 500000, Bonus = 2, Color = Color3.fromRGB(130, 70, 255), Clump = Color3.fromRGB(60, 220, 255),
+	{ Id = "Galaxy", Name = "Galaxy", Price = 500000 * Config.Economy.ShopPriceMult, Bonus = 2, Color = Color3.fromRGB(130, 70, 255), Clump = Color3.fromRGB(60, 220, 255),
 		Material = Enum.Material.Neon, Transparency = 0, Trail = Color3.fromRGB(180, 120, 255) },
 	{ Id = "Rainbow", Name = "Rainbow Ball", Price = 0, Bonus = 0.5, Color = Color3.fromRGB(255, 80, 80), Clump = Color3.fromRGB(255, 255, 255),
 		Material = Enum.Material.Neon, Transparency = 0, Trail = Color3.fromRGB(255, 255, 255), Pass = "RainbowBall", Rainbow = true },
@@ -32179,21 +32393,21 @@ Config.Currencies = {
 -- Each reward: Coins, Turbos, Candy, and/or Egg = egg id for a free hatch.
 ----------------------------------------------------------------------
 Config.Daily = {
-	{ Coins = 1000 },
+	{ Coins = 500 },
 	{ Turbos = 1 },
-	{ Coins = 3000 },
+	{ Coins = 1500 },
 	{ Turbos = 2, Candy = 50 },
-	{ Coins = 8000 },
+	{ Coins = 4000 },
 	{ Turbos = 3 },
-	{ Coins = 15000, Egg = "Glacier" },
+	{ Coins = 7500, Egg = "Glacier" },
 }
 
 ----------------------------------------------------------------------
 -- Rebirth
 ----------------------------------------------------------------------
 Config.Rebirth = {
-	BaseCost = 500000,
-	CostGrowth = 3,
+	BaseCost = 500000 * Config.Economy.ShopPriceMult,
+	CostGrowth = 3.5,
 	BonusPer = 0.5, -- +50% coins per rebirth
 }
 
@@ -32422,7 +32636,7 @@ return Config
 ]]></string>
         </Properties>
       </Item>
-      <Item class="ModuleScript" referent="1271">
+      <Item class="ModuleScript" referent="1277">
         <Properties>
           <string name="Name">Monetization</string>
           <string name="Source"><![CDATA[--!nonstrict
@@ -32718,7 +32932,7 @@ return Monetization
 ]]></string>
         </Properties>
       </Item>
-      <Item class="ModuleScript" referent="1272">
+      <Item class="ModuleScript" referent="1278">
         <Properties>
           <string name="Name">Sounds</string>
           <string name="Source"><![CDATA[--!nonstrict
@@ -32742,7 +32956,10 @@ Sounds.UIVolume = 0.5
 -- Example: Sounds.Music = { "rbxassetid://1234", "rbxassetid://5678" }
 ----------------------------------------------------------------------
 Sounds.Music = {
-	"", -- << put your music id here
+	"rbxassetid://1840684529",
+	"rbxassetid://1846088038",
+	"rbxassetid://1845341094",
+	"rbxassetid://1841647093",
 }
 
 -- Plays instead of the playlist while a server storm/event is active ("" = keep playlist)
@@ -32762,14 +32979,14 @@ Sounds.CrazyMusic = {
 -- GUI SOUNDS
 ----------------------------------------------------------------------
 Sounds.UI = {
-	Click = "rbxasset://sounds/electronicpingshort.wav", -- any button press
-	Hover = "", -- mouse over a button (leave "" for none)
-	Open = "rbxasset://sounds/electronicpingshort.wav", -- a menu opens
-	Close = "", -- a menu closes
-	Purchase = "rbxasset://sounds/electronicpingshort.wav", -- bought something
-	Error = "rbxasset://sounds/action_get_up.mp3", -- "not enough coins" etc.
-	Notify = "rbxasset://sounds/electronicpingshort.wav", -- announcements / storms
-	Toggle = "rbxasset://sounds/electronicpingshort.wav", -- settings ON/OFF
+	Click = "rbxassetid://17208396156", -- any button press
+	Hover = "rbxassetid://17208339919", -- mouse over a button (leave "" for none)
+	Open = "rbxassetid://17208396156", -- a menu opens
+	Close = "rbxassetid://17208396156", -- a menu closes
+	Purchase = "rbxassetid://17208380755", -- bought something
+	Error = "rbxassetid://17208353912", -- "not enough coins" etc.
+	Notify = "rbxassetid://17208372272", -- announcements / storms
+	Toggle = "rbxassetid://17208372272", -- settings ON/OFF
 }
 
 ----------------------------------------------------------------------
@@ -32779,11 +32996,11 @@ Sounds.Game = {
 	Launch = "rbxasset://sounds/action_jump.mp3",
 	Smash = "rbxasset://sounds/impact_water.mp3",
 	Land = "rbxasset://sounds/action_jump_land.mp3",
-	Boost = "rbxasset://sounds/swordlunge.wav",
+	Boost = "rbxassetid://76622214215460",
 	Coin = "rbxasset://sounds/electronicpingshort.wav",
 	Critical = "rbxasset://sounds/electronicpingshort.wav",
 	MaxPower = "rbxasset://sounds/electronicpingshort.wav",
-	NewBest = "rbxasset://sounds/electronicpingshort.wav",
+	NewBest = "rbxassetid://99856221174802",
 	Mutation = "rbxasset://sounds/electronicpingshort.wav",
 	Countdown = "rbxasset://sounds/electronicpingshort.wav", -- crazy event countdown tick
 	MeteorImpact = "rbxasset://sounds/impact_water.mp3",
@@ -32794,7 +33011,7 @@ return Sounds
 ]]></string>
         </Properties>
       </Item>
-      <Item class="ModuleScript" referent="1273">
+      <Item class="ModuleScript" referent="1279">
         <Properties>
           <string name="Name">CourseGen</string>
           <string name="Source"><![CDATA[--!nonstrict
@@ -32947,7 +33164,7 @@ function CourseGen.Chunk(index: number): ChunkSpec
 			D = k.D,
 			H = k.H,
 			Tough = k.Tough * CourseGen.ToughScale(s),
-			Coins = math.floor(k.Coins * CourseGen.CoinScale(s) + 0.5),
+			Coins = math.max(1, math.floor(k.Coins * CourseGen.CoinScale(s) * Config.Economy.CoinRate + 0.5)),
 			Candy = k.Candy or 0,
 			Presents = k.Presents or 0,
 			Variant = rng:NextInteger(1, 4),
@@ -33086,7 +33303,7 @@ return CourseGen
 ]]></string>
         </Properties>
       </Item>
-      <Item class="ModuleScript" referent="1274">
+      <Item class="ModuleScript" referent="1280">
         <Properties>
           <string name="Name">Pets</string>
           <string name="Source"><![CDATA[--!nonstrict
@@ -33094,6 +33311,9 @@ return CourseGen
 -- Bonuses are percentages: Coins = 25 means +25% coins while equipped.
 
 local Pets = {}
+
+-- Egg prices (coins) are multiplied by this. Keep it equal to Config.Economy.ShopPriceMult.
+local PRICE_MULT = 3
 
 Pets.MaxInventory = 75
 Pets.BaseEquipSlots = 3
@@ -33114,7 +33334,7 @@ Pets.Eggs = {
 		Id = "Frosty",
 		Name = "Frosty Egg",
 		Currency = "Coins",
-		Price = 2500,
+		Price = 2500 * PRICE_MULT,
 		Color = Color3.fromRGB(170, 225, 255),
 		Pets = {
 			{ Id = "Penguin", Name = "Penguin", Icon = "🐧", Rarity = "Common", Chance = 45, Coins = 10 },
@@ -33128,7 +33348,7 @@ Pets.Eggs = {
 		Id = "Glacier",
 		Name = "Glacier Egg",
 		Currency = "Coins",
-		Price = 40000,
+		Price = 40000 * PRICE_MULT,
 		Color = Color3.fromRGB(90, 170, 255),
 		Pets = {
 			{ Id = "IceWolf", Name = "Ice Wolf", Icon = "🐺", Rarity = "Common", Chance = 45, Coins = 35 },
@@ -33143,7 +33363,7 @@ Pets.Eggs = {
 		Id = "Aurora",
 		Name = "Aurora Egg",
 		Currency = "Coins",
-		Price = 500000,
+		Price = 500000 * PRICE_MULT,
 		Color = Color3.fromRGB(190, 120, 255),
 		Pets = {
 			{ Id = "AuroraBird", Name = "Aurora Bird", Icon = "🐦", Rarity = "Common", Chance = 45, Coins = 120 },
@@ -33158,7 +33378,7 @@ Pets.Eggs = {
 		Id = "Blizzard",
 		Name = "Blizzard Egg",
 		Currency = "Coins",
-		Price = 5000000,
+		Price = 5000000 * PRICE_MULT,
 		Color = Color3.fromRGB(110, 90, 235),
 		Pets = {
 			{ Id = "SnowSprite", Name = "Snow Sprite", Icon = "✨", Rarity = "Common", Chance = 45, Coins = 300 },
@@ -33356,98 +33576,98 @@ return Pets
         </Properties>
       </Item>
     </Item>
-    <Item class="Folder" referent="1275">
+    <Item class="Folder" referent="1281">
       <Properties>
         <string name="Name">Remotes</string>
       </Properties>
-      <Item class="RemoteFunction" referent="1276">
+      <Item class="RemoteFunction" referent="1282">
         <Properties>
           <string name="Name">GetData</string>
         </Properties>
       </Item>
-      <Item class="RemoteFunction" referent="1277">
+      <Item class="RemoteFunction" referent="1283">
         <Properties>
           <string name="Name">StartRun</string>
         </Properties>
       </Item>
-      <Item class="RemoteFunction" referent="1278">
+      <Item class="RemoteFunction" referent="1284">
         <Properties>
           <string name="Name">FinishRun</string>
         </Properties>
       </Item>
-      <Item class="RemoteFunction" referent="1279">
+      <Item class="RemoteFunction" referent="1285">
         <Properties>
           <string name="Name">BuyUpgrade</string>
         </Properties>
       </Item>
-      <Item class="RemoteFunction" referent="1280">
+      <Item class="RemoteFunction" referent="1286">
         <Properties>
           <string name="Name">BuySkin</string>
         </Properties>
       </Item>
-      <Item class="RemoteFunction" referent="1281">
+      <Item class="RemoteFunction" referent="1287">
         <Properties>
           <string name="Name">Rebirth</string>
         </Properties>
       </Item>
-      <Item class="RemoteFunction" referent="1282">
+      <Item class="RemoteFunction" referent="1288">
         <Properties>
           <string name="Name">UseTurbo</string>
         </Properties>
       </Item>
-      <Item class="RemoteFunction" referent="1283">
+      <Item class="RemoteFunction" referent="1289">
         <Properties>
           <string name="Name">AdminAction</string>
         </Properties>
       </Item>
-      <Item class="RemoteFunction" referent="1284">
+      <Item class="RemoteFunction" referent="1290">
         <Properties>
           <string name="Name">HatchEgg</string>
         </Properties>
       </Item>
-      <Item class="RemoteFunction" referent="1285">
+      <Item class="RemoteFunction" referent="1291">
         <Properties>
           <string name="Name">PetAction</string>
         </Properties>
       </Item>
-      <Item class="RemoteFunction" referent="1286">
+      <Item class="RemoteFunction" referent="1292">
         <Properties>
           <string name="Name">ClaimDaily</string>
         </Properties>
       </Item>
-      <Item class="RemoteFunction" referent="1287">
+      <Item class="RemoteFunction" referent="1293">
         <Properties>
           <string name="Name">RedeemCode</string>
         </Properties>
       </Item>
-      <Item class="RemoteEvent" referent="1288">
+      <Item class="RemoteEvent" referent="1294">
         <Properties>
           <string name="Name">DataChanged</string>
         </Properties>
       </Item>
-      <Item class="RemoteEvent" referent="1289">
+      <Item class="RemoteEvent" referent="1295">
         <Properties>
           <string name="Name">SetSetting</string>
         </Properties>
       </Item>
-      <Item class="RemoteEvent" referent="1290">
+      <Item class="RemoteEvent" referent="1296">
         <Properties>
           <string name="Name">Notify</string>
         </Properties>
       </Item>
     </Item>
-    <Item class="Configuration" referent="1291">
+    <Item class="Configuration" referent="1297">
       <Properties>
         <string name="Name">GameState</string>
         <BinaryString name="AttributesSerialize">EwAAAAkAAABDcmF6eUF1dG8DAQ0AAABDcmF6eUluY29taW5nAgAAAAAPAAAAQ3JhenlJbmNvbWluZ0F0BQAAAAAOAAAARXZlbnRfQmxpenphcmQFAAAAAAwAAABFdmVudF9Db2luczIFAAAAAAwAAABFdmVudF9Db2luczMFAAAAAAwAAABFdmVudF9Db2luc1gFAAAAAAwAAABFdmVudF9HYWxheHkFAAAAABAAAABFdmVudF9Hb2xkRnJlbnp5BQAAAAAMAAAARXZlbnRfR3Jvd3RoBQAAAAALAAAARXZlbnRfTHVja1gFAAAAAAsAAABFdmVudF9MdWNreQUAAAAADAAAAEV2ZW50X01ldGVvcgUAAAAADgAAAEV2ZW50X011dGF0aW9uBQAAAAAOAAAARXZlbnRfUGV0UGFydHkFAAAAAAsAAABFdmVudF9QZXRzWAUAAAAACwAAAEV2ZW50X1NwZWVkBQAAAAANAAAARXZlbnRfVGh1bmRlcgUAAAAACQAAAE5leHRDcmF6eQUAAAAA</BinaryString>
       </Properties>
     </Item>
   </Item>
-  <Item class="ServerScriptService" referent="1292">
+  <Item class="ServerScriptService" referent="1298">
     <Properties>
       <string name="Name">ServerScriptService</string>
     </Properties>
-    <Item class="Script" referent="1293">
+    <Item class="Script" referent="1299">
       <Properties>
         <string name="Name">GameServer</string>
         <string name="Source"><![CDATA[--!nonstrict
@@ -35048,7 +35268,7 @@ end)
 ]]></string>
       </Properties>
     </Item>
-    <Item class="ModuleScript" referent="1294">
+    <Item class="ModuleScript" referent="1300">
       <Properties>
         <string name="Name">AdminConfig</string>
         <string name="Source"><![CDATA[--!nonstrict
@@ -35080,7 +35300,7 @@ return AdminConfig
 ]]></string>
       </Properties>
     </Item>
-    <Item class="ModuleScript" referent="1295">
+    <Item class="ModuleScript" referent="1301">
       <Properties>
         <string name="Name">Codes</string>
         <string name="Source"><![CDATA[--!nonstrict
@@ -35102,17 +35322,17 @@ return {
       </Properties>
     </Item>
   </Item>
-  <Item class="StarterPlayer" referent="1296">
+  <Item class="StarterPlayer" referent="1302">
     <Properties>
       <string name="Name">StarterPlayer</string>
       <float name="CameraMaxZoomDistance">80</float>
       <float name="CharacterWalkSpeed">20</float>
     </Properties>
-    <Item class="StarterPlayerScripts" referent="1297">
+    <Item class="StarterPlayerScripts" referent="1303">
       <Properties>
         <string name="Name">StarterPlayerScripts</string>
       </Properties>
-      <Item class="LocalScript" referent="1298">
+      <Item class="LocalScript" referent="1304">
         <Properties>
           <string name="Name">SnowballClient</string>
           <string name="Source"><![CDATA[--!nonstrict
@@ -35639,7 +35859,7 @@ UpgradeTree.OnClosed = function()
 	end
 end
 
-UpgradeTree.OnBuy = function(nodeId: string)
+UpgradeTree.OnBuy = function(nodeId: string): boolean
 	local ok, message = BuyUpgrade:InvokeServer(nodeId)
 	if ok then
 		UpgradeTree.celebrate(nodeId)
@@ -35647,6 +35867,7 @@ UpgradeTree.OnBuy = function(nodeId: string)
 	else
 		errorToast(message or "Can't buy that yet")
 	end
+	return ok == true
 end
 
 Panels.Callbacks.SetSetting = function(key: string, value: boolean)
@@ -35946,7 +36167,7 @@ Runner.resetCourse({})
 refreshBoosts()
 ]]></string>
         </Properties>
-        <Item class="ModuleScript" referent="1299">
+        <Item class="ModuleScript" referent="1305">
           <Properties>
             <string name="Name">UIKit</string>
             <string name="Source"><![CDATA[--!nonstrict
@@ -36591,7 +36812,7 @@ return UIKit
 ]]></string>
           </Properties>
         </Item>
-        <Item class="ModuleScript" referent="1300">
+        <Item class="ModuleScript" referent="1306">
           <Properties>
             <string name="Name">Effects</string>
             <string name="Source"><![CDATA[--!nonstrict
@@ -36914,7 +37135,7 @@ return Effects
 ]]></string>
           </Properties>
         </Item>
-        <Item class="ModuleScript" referent="1301">
+        <Item class="ModuleScript" referent="1307">
           <Properties>
             <string name="Name">Hud</string>
             <string name="Source"><![CDATA[--!nonstrict
@@ -37971,7 +38192,7 @@ return Hud
 ]]></string>
           </Properties>
         </Item>
-        <Item class="ModuleScript" referent="1302">
+        <Item class="ModuleScript" referent="1308">
           <Properties>
             <string name="Name">Panels</string>
             <string name="Source"><![CDATA[--!nonstrict
@@ -39318,12 +39539,15 @@ return Panels
 ]]></string>
           </Properties>
         </Item>
-        <Item class="ModuleScript" referent="1303">
+        <Item class="ModuleScript" referent="1309">
           <Properties>
             <string name="Name">UpgradeTree</string>
             <string name="Source"><![CDATA[--!nonstrict
 -- Snowball Smash: hexagon upgrade tree. Drag to pan, scroll / pinch to zoom,
 -- click a hex to see its card and buy it.
+-- Easier to use: hexes are coloured by category and show their price, lines show what
+-- unlocks what, the side list shows every branch with a one-click "buy next", filter tabs
+-- hide the other categories, and the top buttons jump to / buy what you can afford.
 
 local RunService = game:GetService("RunService")
 local UserInputService = game:GetService("UserInputService")
@@ -39339,7 +39563,7 @@ local new = UIKit.new
 
 local UpgradeTree = {}
 UpgradeTree.IsOpen = false
-UpgradeTree.OnBuy = function(_nodeId: string) end
+UpgradeTree.OnBuy = function(_nodeId: string): boolean return false end -- returns true when bought
 UpgradeTree.OnClosed = function() end
 -- defined further down
 UpgradeTree.select = function(_id: string?) end
@@ -39412,6 +39636,8 @@ type NodeView = {
 	Main: { Frame },
 	Inner: { Frame },
 	Icon: TextLabel,
+	Cost: TextLabel?,
+	CatColor: Color3,
 	State: string,
 }
 
@@ -39454,7 +39680,32 @@ local views: { [string]: NodeView } = {}
 local selected: string? = nil
 local data: any = nil
 
-local function makeNode(id: string, q: number, r: number, icon: string, title: string, tier: number?): NodeView
+local LINE_DARK = Color3.fromRGB(58, 46, 86)
+local lines: { [string]: Frame } = {}
+
+-- a connector line between two hex centres (drawn under the hexes)
+local function makeLine(id: string, fromPos: Vector2, toPos: Vector2)
+	local delta = toPos - fromPos
+	local line = new("Frame", {
+		Name = "Line_" .. id,
+		AnchorPoint = Vector2.new(0.5, 0.5),
+		Position = UDim2.fromOffset((fromPos.X + toPos.X) / 2, (fromPos.Y + toPos.Y) / 2),
+		Size = UDim2.fromOffset(delta.Magnitude, 12),
+		Rotation = math.deg(math.atan2(delta.Y, delta.X)),
+		BackgroundColor3 = LINE_DARK,
+		BorderSizePixel = 0,
+		Parent = canvas,
+	})
+	UIKit.corner(line, 6)
+	lines[id] = line
+end
+
+for _, node in Config.NodeList do
+	local from = if node.Requires == "Start" then Vector2.zero else axialToPixel(Config.Nodes[node.Requires].Q, Config.Nodes[node.Requires].R)
+	makeLine(node.Id, from, axialToPixel(node.Q, node.R))
+end
+
+local function makeNode(id: string, q: number, r: number, icon: string, title: string, tier: number?, catColor: Color3?, cost: number?): NodeView
 	local pos = axialToPixel(q, r)
 	local holder = new("Frame", {
 		Name = id,
@@ -39487,13 +39738,15 @@ local function makeNode(id: string, q: number, r: number, icon: string, title: s
 		Stroke = 1.5,
 		Parent = holder,
 	})
-	if tier then
-		UIKit.label({
-			Text = tostring(tier),
+	local _ = tier -- the title already ends with the roman numeral
+	local costLabel: TextLabel? = nil
+	if cost then
+		costLabel = UIKit.label({
+			Text = Config.Short(cost),
 			AnchorPoint = Vector2.new(0.5, 0.5),
-			Position = UDim2.new(0.5, R * 0.5, 0.5, R * 0.48),
-			Size = UDim2.fromOffset(22, 22),
-			Stroke = 2.5,
+			Position = UDim2.new(0.5, 0, 0.5, R * 0.64),
+			Size = UDim2.fromOffset(R * 1.2, 16),
+			Stroke = 2,
 			Parent = holder,
 		})
 	end
@@ -39515,6 +39768,8 @@ local function makeNode(id: string, q: number, r: number, icon: string, title: s
 		Main = main,
 		Inner = inner,
 		Icon = iconLabel,
+		Cost = costLabel,
+		CatColor = catColor or Color3.new(1, 1, 1),
 		State = "Locked",
 	}
 
@@ -39542,7 +39797,7 @@ paint(startView.Inner, COLORS.StartInner)
 paint(startView.Glow, COLORS.Glow, 1)
 
 for _, node in Config.NodeList do
-	makeNode(node.Id, node.Q, node.R, node.Branch.Icon, node.Title, node.Tier)
+	makeNode(node.Id, node.Q, node.R, node.Branch.Icon, node.Title, node.Tier, Config.CategoryById[node.Branch.Category].Color, node.Cost)
 end
 
 ----------------------------------------------------------------------
@@ -39551,9 +39806,9 @@ end
 local coinBox = new("Frame", {
 	BackgroundColor3 = C.Slate,
 	BackgroundTransparency = 0.25,
-	Size = UDim2.fromOffset(190, 60),
-	AnchorPoint = Vector2.new(0, 0.5),
-	Position = UDim2.new(0, 20, 0.5, 0),
+	Size = UDim2.fromOffset(272, 60),
+	AnchorPoint = Vector2.new(0, 0),
+	Position = UDim2.fromOffset(20, 20),
 	ZIndex = 4,
 	Parent = overlay,
 })
@@ -39571,7 +39826,7 @@ local coinBoxLabel = UIKit.label({
 })
 
 UIKit.label({
-	Text = if UserInputService.TouchEnabled then "DRAG TO MOVE  ·  PINCH TO ZOOM" else "DRAG TO MOVE  ·  SCROLL TO ZOOM",
+	Text = if UserInputService.TouchEnabled then "DRAG TO MOVE  ·  PINCH TO ZOOM  ·  TAP A HEX" else "DRAG TO MOVE  ·  SCROLL TO ZOOM  ·  CLICK A HEX",
 	TextXAlignment = Enum.TextXAlignment.Left,
 	Size = UDim2.fromOffset(330, 16),
 	Position = UDim2.new(0, 20, 1, -28),
@@ -39618,6 +39873,223 @@ local recenter = UIKit.button({
 recenter.Label.Size = UDim2.new(1, -14, 0.7, 0)
 
 ----------------------------------------------------------------------
+-- Side list: every branch with its progress and a one-click "buy next",
+-- category filter tabs, and the Next / Buy-all buttons on top
+----------------------------------------------------------------------
+local filter = "All"
+local refreshSidebar: () -> () = function() end
+local applyFilter: () -> () = function() end
+
+local sidebar = new("Frame", {
+	Name = "Sidebar",
+	BackgroundColor3 = C.Slate,
+	BackgroundTransparency = 0.12,
+	Size = UDim2.new(0, 272, 1, -224),
+	Position = UDim2.fromOffset(20, 96),
+	ZIndex = 4,
+	Active = true, -- clicks on the list don't drag the tree behind it
+	Parent = overlay,
+})
+UIKit.corner(sidebar, 14)
+UIKit.stroke(sidebar, 3)
+
+local tabBar = new("Frame", { BackgroundTransparency = 1, Size = UDim2.new(1, -16, 0, 40), Position = UDim2.fromOffset(8, 8), Parent = sidebar })
+new("UIListLayout", { FillDirection = Enum.FillDirection.Horizontal, Padding = UDim.new(0, 4), SortOrder = Enum.SortOrder.LayoutOrder, Parent = tabBar })
+local tabButtons: { [string]: UIKit.Button } = {}
+
+local function setFilter(id: string)
+	filter = id
+	for tid, b in tabButtons do
+		if tid == id then
+			b.SetColors(C.Yellow, C.YellowDark)
+		else
+			b.SetColors(C.WoodLight, C.WoodDark)
+		end
+	end
+	applyFilter()
+end
+
+do
+	local tabs = { { Id = "All", Text = "All" } }
+	for _, cat in Config.Categories do
+		table.insert(tabs, { Id = cat.Id, Text = cat.Icon })
+	end
+	for i, t in tabs do
+		local b = UIKit.button({
+			Size = UDim2.fromOffset(46, 40),
+			Text = t.Text,
+			Corner = 10,
+			Parent = tabBar,
+			OnClick = function()
+				UIKit.PlaySound("Click", 1.2)
+				setFilter(t.Id)
+			end,
+		})
+		b.Holder.LayoutOrder = i
+		b.Label.TextXAlignment = Enum.TextXAlignment.Center
+		tabButtons[t.Id] = b
+	end
+end
+
+local rowList = new("ScrollingFrame", {
+	BackgroundTransparency = 1,
+	BorderSizePixel = 0,
+	Size = UDim2.new(1, -12, 1, -62),
+	Position = UDim2.fromOffset(6, 56),
+	CanvasSize = UDim2.new(),
+	AutomaticCanvasSize = Enum.AutomaticSize.Y,
+	ScrollBarThickness = 6,
+	ScrollBarImageColor3 = C.Yellow,
+	ScrollingDirection = Enum.ScrollingDirection.Y,
+	Parent = sidebar,
+})
+new("UIListLayout", { Padding = UDim.new(0, 6), SortOrder = Enum.SortOrder.LayoutOrder, Parent = rowList })
+new("UIPadding", { PaddingRight = UDim.new(0, 6), PaddingBottom = UDim.new(0, 6), Parent = rowList })
+
+type Row = { Frame: Frame, Stroke: UIStroke, Name: TextLabel, Info: TextLabel, Buy: UIKit.Button, Branch: any, NextId: string? }
+local rows: { [string]: Row } = {}
+
+-- move the camera to a hex and open its card
+local function focusNode(id: string)
+	local node = Config.Nodes[id]
+	if not node then
+		return
+	end
+	local p = axialToPixel(node.Q, node.R)
+	zoomTarget = 1
+	panTarget = -p
+	UpgradeTree.select(id)
+end
+
+do
+	local ordered = table.clone(Config.Branches)
+	local index = {}
+	for i, b in Config.Branches do
+		index[b.Id] = i
+	end
+	table.sort(ordered, function(a, b)
+		local ca, cb = Config.CategoryById[a.Category].Order, Config.CategoryById[b.Category].Order
+		if ca ~= cb then
+			return ca < cb
+		end
+		return index[a.Id] < index[b.Id]
+	end)
+	for order, branch in ordered do
+		local cat = Config.CategoryById[branch.Category]
+		local frame = new("Frame", { BackgroundColor3 = C.WoodDark, Size = UDim2.new(1, 0, 0, 60), LayoutOrder = order, Parent = rowList })
+		UIKit.corner(frame, 10)
+		local stroke = UIKit.stroke(frame, 2.5, cat.Color)
+		-- coloured icon tile
+		local tile = new("Frame", { BackgroundColor3 = cat.Color, Size = UDim2.fromOffset(40, 40), Position = UDim2.fromOffset(8, 10), Parent = frame })
+		UIKit.corner(tile, 10)
+		UIKit.label({ Text = branch.Icon, Size = UDim2.fromScale(0.8, 0.8), Position = UDim2.fromScale(0.1, 0.1), Stroke = 0, Parent = tile })
+		local nameLabel = UIKit.label({ Text = branch.Name, TextXAlignment = Enum.TextXAlignment.Left, Size = UDim2.new(1, -146, 0, 20), Position = UDim2.fromOffset(54, 7), Stroke = 2, Parent = frame })
+		local infoLabel = UIKit.label({ Text = "", RichText = true, TextXAlignment = Enum.TextXAlignment.Left, Size = UDim2.new(1, -146, 0, 18), Position = UDim2.fromOffset(54, 32), Stroke = 1.5, TextColor3 = Color3.fromRGB(255, 236, 200), Parent = frame })
+		local focusHit = new("TextButton", { BackgroundTransparency = 1, Text = "", Size = UDim2.new(1, -92, 1, 0), Parent = frame })
+		local row: Row = { Frame = frame, Stroke = stroke, Name = nameLabel, Info = infoLabel, Buy = nil :: any, Branch = branch, NextId = nil }
+		row.Buy = UIKit.button({
+			Size = UDim2.fromOffset(80, 40),
+			AnchorPoint = Vector2.new(1, 0.5),
+			Position = UDim2.new(1, -8, 0.5, 0),
+			Text = "",
+			Corner = 9,
+			Parent = frame,
+			OnClick = function()
+				if row.NextId then
+					UpgradeTree.OnBuy(row.NextId)
+				end
+			end,
+		})
+		row.Buy.Label.TextXAlignment = Enum.TextXAlignment.Center
+		focusHit.Activated:Connect(function()
+			UIKit.PlaySound("Click", 1.3)
+			-- go to the next upgrade of this branch (or its last one when maxed)
+			local target = row.NextId or (branch.Id .. #branch.Cells)
+			focusNode(target)
+		end)
+		rows[branch.Id] = row
+	end
+end
+
+-- the cheapest upgrade you can buy now (or, failing that, your cheapest next goal)
+local function nextTarget(): (any?, boolean)
+	if not data then
+		return nil, false
+	end
+	local best, bestAffordable = nil, false
+	for _, node in Config.NodeList do
+		if not data.Owned[node.Id] and Config.CanBuy(data.Owned, node.Id) then
+			local affordable = data.Coins >= node.Cost
+			if not best or (affordable and not bestAffordable) or (affordable == bestAffordable and node.Cost < best.Cost) then
+				best, bestAffordable = node, affordable
+			end
+		end
+	end
+	return best, bestAffordable
+end
+
+local nextButton = UIKit.button({
+	Size = UDim2.fromOffset(250, 52),
+	AnchorPoint = Vector2.new(0.5, 0),
+	Position = UDim2.new(0.5, -132, 0, 16),
+	Color = C.Yellow,
+	DarkColor = C.YellowDark,
+	Text = "🎯 Next upgrade",
+	ZIndex = 5,
+	Parent = overlay,
+	OnClick = function()
+		local node, affordable = nextTarget()
+		if not node then
+			Hud.toast("Everything available is bought!", C.Purple)
+			return
+		end
+		focusNode(node.Id)
+		if not affordable and data then
+			Hud.toast("Next goal: " .. node.Title .. " - need " .. Config.Short(node.Cost - data.Coins) .. " more coins", C.Blue)
+		end
+	end,
+})
+nextButton.Label.TextXAlignment = Enum.TextXAlignment.Center
+
+local buying = false
+local buyAllButton = UIKit.button({
+	Size = UDim2.fromOffset(250, 52),
+	AnchorPoint = Vector2.new(0.5, 0),
+	Position = UDim2.new(0.5, 132, 0, 16),
+	Color = C.Green,
+	DarkColor = C.GreenDark,
+	Text = "💸 Buy all affordable",
+	ZIndex = 5,
+	Parent = overlay,
+	OnClick = function()
+		if buying or not data then
+			return
+		end
+		buying = true
+		task.spawn(function()
+			local bought = 0
+			for _ = 1, 80 do
+				local node, affordable = nextTarget()
+				if not node or not affordable then
+					break
+				end
+				if not UpgradeTree.OnBuy(node.Id) then
+					break
+				end
+				bought += 1
+				local waited = 0
+				while data and not data.Owned[node.Id] and waited < 1.5 do
+					waited += task.wait(0.05)
+				end
+			end
+			buying = false
+			Hud.toast(if bought > 0 then "Bought " .. bought .. " upgrade" .. (if bought > 1 then "s" else "") .. "!" else "Nothing affordable yet", if bought > 0 then C.Green else C.Red)
+		end)
+	end,
+})
+buyAllButton.Label.TextXAlignment = Enum.TextXAlignment.Center
+
+----------------------------------------------------------------------
 -- Tooltip card
 ----------------------------------------------------------------------
 local tip = new("Frame", {
@@ -39640,7 +40112,7 @@ local tipHeader = new("Frame", {
 })
 UIKit.corner(tipHeader, 10)
 UIKit.stroke(tipHeader, 3)
-UIKit.gradient(tipHeader, { Color3.fromRGB(190, 140, 255), C.Purple }, 90)
+local tipHeaderGradient = UIKit.gradient(tipHeader, { Color3.fromRGB(190, 140, 255), C.Purple }, 90)
 local tipTitle = UIKit.label({ Text = "", Size = UDim2.new(1, -20, 0, 22), Position = UDim2.fromOffset(10, 6), Stroke = 2.5, Parent = tipHeader })
 
 local tipIconBox = new("Frame", {
@@ -39728,7 +40200,11 @@ local function refreshTooltip()
 	local before = Config.StatText(branch, node.Tier - 1)
 	local after = Config.StatText(branch, node.Tier)
 	tipStat.Text = string.format('%s: %s → <font color="#7CFF5A">%s</font>', branch.Stat, before, after)
-	tipIconBox.BackgroundColor3 = if state == "Owned" then COLORS.Owned elseif state == "Locked" then COLORS.Locked else COLORS.Available
+	local cat = Config.CategoryById[branch.Category]
+	tipIconBox.BackgroundColor3 = if state == "Locked" then COLORS.Locked else cat.Color
+	tipHeader.BackgroundColor3 = cat.Color
+	tipHeaderGradient.Color = ColorSequence.new(cat.Color:Lerp(Color3.new(1, 1, 1), 0.35), cat.Color)
+	tipTitle.Text = cat.Icon .. " " .. node.Title
 
 	buyButton.SetText(Config.Commas(node.Cost))
 	if state == "Owned" then
@@ -39787,6 +40263,24 @@ end
 ----------------------------------------------------------------------
 -- Refresh node colours from player data
 ----------------------------------------------------------------------
+local DARK_CENTER = Color3.fromRGB(26, 20, 44)
+
+local function paintNode(view: NodeView, state: string)
+	if state == "Owned" then
+		paint(view.Main, view.CatColor)
+		paint(view.Inner, view.CatColor:Lerp(Color3.new(0, 0, 0), 0.28))
+		view.Icon.TextTransparency = 0
+	elseif state == "Available" or state == "Affordable" then
+		paint(view.Main, view.CatColor)
+		paint(view.Inner, view.CatColor:Lerp(DARK_CENTER, 0.78)) -- bright ring, dark centre = "you can buy this next"
+		view.Icon.TextTransparency = 0
+	else
+		paint(view.Main, COLORS.Locked)
+		paint(view.Inner, COLORS.LockedInner)
+		view.Icon.TextTransparency = 0.5
+	end
+end
+
 function UpgradeTree.refresh(newData: any)
 	data = newData
 	if not data then
@@ -39797,23 +40291,83 @@ function UpgradeTree.refresh(newData: any)
 		if id ~= "Start" then
 			local state = nodeState(id)
 			view.State = state
-			if state == "Owned" then
-				paint(view.Main, COLORS.Owned)
-				paint(view.Inner, COLORS.OwnedInner)
-				view.Icon.TextTransparency = 0
-			elseif state == "Available" or state == "Affordable" then
-				paint(view.Main, COLORS.Available)
-				paint(view.Inner, COLORS.AvailableInner)
-				view.Icon.TextTransparency = 0
-			else
-				paint(view.Main, COLORS.Locked)
-				paint(view.Inner, COLORS.LockedInner)
-				view.Icon.TextTransparency = 0.45
+			paintNode(view, state)
+			local node = Config.Nodes[id]
+			if view.Cost then
+				view.Cost.Visible = state ~= "Owned"
+				view.Cost.Text = Config.Short(node.Cost)
+				view.Cost.TextColor3 = if state == "Affordable" then Color3.fromRGB(130, 255, 110)
+					elseif state == "Available" then Color3.fromRGB(255, 130, 120)
+					else Color3.fromRGB(170, 160, 190)
+			end
+			local line = lines[id]
+			if line then
+				line.BackgroundColor3 = if state == "Owned" then view.CatColor
+					elseif state == "Locked" then LINE_DARK
+					else view.CatColor:Lerp(LINE_DARK, 0.6)
 			end
 		end
 	end
+	refreshSidebar()
 	refreshTooltip()
 end
+
+refreshSidebar = function()
+	if not data then
+		return
+	end
+	for branchId, row in rows do
+		local branch = row.Branch
+		local total = #branch.Cells
+		local level = Config.BranchLevel(data.Owned, branchId)
+		local pips = string.rep("●", level) .. string.rep("○", total - level)
+		row.Name.Text = branch.Name .. "  " .. level .. "/" .. total
+		local nextNode = if level < total then Config.Nodes[branchId .. (level + 1)] else nil
+		row.NextId = if nextNode then nextNode.Id else nil
+		local cat = Config.CategoryById[branch.Category]
+		local current = if level > 0 then "  " .. Config.StatText(branch, level) else ""
+		if not nextNode then
+			row.Info.Text = pips .. current
+			row.Buy.SetText("MAX")
+			row.Buy.SetColors(C.Purple, C.PurpleDark)
+			row.Stroke.Color = cat.Color
+		else
+			local ok, reason = Config.CanBuy(data.Owned, nextNode.Id)
+			if not ok then
+				row.Info.Text = '<font color="#FF8A80">🔒 ' .. (string.gsub(tostring(reason), "^Requires ", "needs ")) .. "</font>"
+				row.Buy.SetText("🔒")
+				row.Buy.SetColors(C.Grey, C.GreyDark)
+				row.Stroke.Color = LINE_DARK
+			elseif data.Coins >= nextNode.Cost then
+				row.Info.Text = pips .. current
+				row.Buy.SetText(Config.Short(nextNode.Cost))
+				row.Buy.SetColors(C.Green, C.GreenDark)
+				row.Stroke.Color = cat.Color
+			else
+				row.Info.Text = pips .. current
+				row.Buy.SetText(Config.Short(nextNode.Cost))
+				row.Buy.SetColors(C.Grey, C.GreyDark)
+				row.Stroke.Color = cat.Color
+			end
+		end
+	end
+end
+
+applyFilter = function()
+	for id, view in views do
+		local node = Config.Nodes[id]
+		local show = id == "Start" or filter == "All" or node.Branch.Category == filter
+		view.Holder.Visible = show
+		local line = lines[id]
+		if line then
+			line.Visible = show
+		end
+	end
+	for _, row in rows do
+		row.Frame.Visible = filter == "All" or row.Branch.Category == filter
+	end
+end
+setFilter("All")
 
 -- Is there anything the player can buy right now? (drives the "!" badge)
 function UpgradeTree.anyAffordable(d: any): boolean
@@ -39983,7 +40537,7 @@ return UpgradeTree
 ]]></string>
           </Properties>
         </Item>
-        <Item class="ModuleScript" referent="1304">
+        <Item class="ModuleScript" referent="1310">
           <Properties>
             <string name="Name">CourseBuilder</string>
             <string name="Source"><![CDATA[--!nonstrict
@@ -40486,7 +41040,7 @@ return CourseBuilder
 ]]></string>
           </Properties>
         </Item>
-        <Item class="ModuleScript" referent="1305">
+        <Item class="ModuleScript" referent="1311">
           <Properties>
             <string name="Name">Runner</string>
             <string name="Source"><![CDATA[--!nonstrict
@@ -41183,7 +41737,7 @@ return Runner
 ]]></string>
           </Properties>
         </Item>
-        <Item class="ModuleScript" referent="1306">
+        <Item class="ModuleScript" referent="1312">
           <Properties>
             <string name="Name">PetsUI</string>
             <string name="Source"><![CDATA[--!nonstrict
@@ -42039,7 +42593,7 @@ return PetsUI
 ]]></string>
           </Properties>
         </Item>
-        <Item class="ModuleScript" referent="1307">
+        <Item class="ModuleScript" referent="1313">
           <Properties>
             <string name="Name">DailyUI</string>
             <string name="Source"><![CDATA[--!nonstrict
@@ -42177,7 +42731,7 @@ return DailyUI
 ]]></string>
           </Properties>
         </Item>
-        <Item class="ModuleScript" referent="1308">
+        <Item class="ModuleScript" referent="1314">
           <Properties>
             <string name="Name">CrazyFX</string>
             <string name="Source"><![CDATA[--!nonstrict
@@ -42618,7 +43172,7 @@ return CrazyFX
 ]]></string>
           </Properties>
         </Item>
-        <Item class="ModuleScript" referent="1309">
+        <Item class="ModuleScript" referent="1315">
           <Properties>
             <string name="Name">PetModels</string>
             <string name="Source"><![CDATA[--!nonstrict
@@ -43382,22 +43936,22 @@ return PetModels
       </Item>
     </Item>
   </Item>
-  <Item class="StarterGui" referent="1310">
+  <Item class="StarterGui" referent="1316">
     <Properties>
       <string name="Name">StarterGui</string>
     </Properties>
   </Item>
-  <Item class="SoundService" referent="1311">
+  <Item class="SoundService" referent="1317">
     <Properties>
       <string name="Name">SoundService</string>
     </Properties>
   </Item>
-  <Item class="Players" referent="1312">
+  <Item class="Players" referent="1318">
     <Properties>
       <string name="Name">Players</string>
     </Properties>
   </Item>
-  <Item class="TextChatService" referent="1313">
+  <Item class="TextChatService" referent="1319">
     <Properties>
       <string name="Name">TextChatService</string>
       <token name="ChatVersion">1</token>

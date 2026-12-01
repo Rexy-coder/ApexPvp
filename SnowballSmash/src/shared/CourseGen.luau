@@ -148,7 +148,7 @@ function CourseGen.Chunk(index: number): ChunkSpec
 			D = k.D,
 			H = k.H,
 			Tough = k.Tough * CourseGen.ToughScale(s),
-			Coins = math.floor(k.Coins * CourseGen.CoinScale(s) + 0.5),
+			Coins = math.max(1, math.floor(k.Coins * CourseGen.CoinScale(s) * Config.Economy.CoinRate + 0.5)),
 			Candy = k.Candy or 0,
 			Presents = k.Presents or 0,
 			Variant = rng:NextInteger(1, 4),
